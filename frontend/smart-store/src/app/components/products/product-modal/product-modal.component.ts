@@ -39,7 +39,7 @@ export class ProductModalComponent implements OnInit, OnChanges {
   @Input() product?: IProduct;
   @Input() mode : 'create' | 'edit' | 'view' = 'create';
   @Input() visible: boolean = true;
-  @Output() close = new EventEmitter<void>();
+  @Output() closeModal = new EventEmitter<void>();
   @Output() save = new EventEmitter<Omit<IProduct, 'id'>>();
 
   headers: Record<'create' | 'edit' | 'view', string> = {
@@ -131,7 +131,7 @@ export class ProductModalComponent implements OnInit, OnChanges {
       const productData: Omit<IProduct, 'id'> = {
         name: formValue.name?.trim(),
         description: formValue.description?.trim(),
-        price: parseFloat(formValue.price)
+        price: Number.parseFloat(formValue.price)
       };
       
       console.log('Form submitted:', productData);
@@ -144,8 +144,8 @@ export class ProductModalComponent implements OnInit, OnChanges {
     }
   }
 
-  onModalClose() {
-    this.close.emit();
+  onModalcloseModal() {
+    this.closeModal.emit();
   }
 
 }

@@ -15,12 +15,12 @@
                         [value]="globalFilterValue" (input)="onGlobalFilter($event)" class="w-64" />
                 </p-iconfield>
                 @if (globalFilterValue) {
-                <p-button icon="pi pi-times" class="ml-2" text severity="secondary" pTooltip="Clear filter"
-                    (onClick)="clearFilter()" />
-                } @else {
-                <ng-template #noFilter></ng-template>
-                }
-                <ng-template #noFilter></ng-template>
+    <p-button icon="pi pi-times" class="ml-2" text severity="secondary" pTooltip="Clear filter"
+        (onClick)="clearFilter()" />
+} @else {
+    <ng-template #noFilter></ng-template>
+}
+
             </ng-template>
             <ng-template #end>
                 <p-splitbutton label="Export" [model]="exportOptions" />
@@ -34,22 +34,22 @@
             [globalFilterFields]="['id', 'name', 'description', 'price']" dataKey="id" exportFilename="products">
             <ng-template pTemplate="header">
                 <tr>
-                    <th pSortableColumn="id">
+                    <th pSortableColumn="id" id="id">
                         ID
                         <p-sortIcon field="id"></p-sortIcon>
                     </th>
-                    <th pSortableColumn="name">
+                    <th pSortableColumn="name" id="name">
                         Name
                         <p-sortIcon field="name"></p-sortIcon>
                     </th>
-                    <th pSortableColumn="description">
+                    <th pSortableColumn="description" id="description">
                         Description
                     </th>
-                    <th pSortableColumn="price">
+                    <th pSortableColumn="price" id="price">
                         Price
                         <p-sortIcon field="price"></p-sortIcon>
                     </th>
-                    <th>
+                    <th id="actions">
                         Actions
                     </th>
                 </tr>
@@ -103,6 +103,6 @@
 
 
 @if (visibleModal) {
-<app-product-modal [visible]="visibleModal" [mode]="modalMode" (close)="onModalClose()" (save)="onProductSave($event)"
+<app-product-modal [visible]="visibleModal" [mode]="modalMode" (closeModal)="onModalClose()" (save)="onProductSave($event)"
     [product]="selectedProduct" />
 }

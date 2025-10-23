@@ -16,24 +16,4 @@ export class NavbarComponent {
 
   constructor(private router: Router) {}
 
-  ngOnInit() {
-    this.items = [
-      {
-        label: 'Home',
-        icon: 'pi pi-home',
-        routerLink: ['/home']
-      },
-      {
-        label: 'Products',
-        icon: 'pi pi-shopping-cart',
-        routerLink: ['/products'],
-        
-      },
-      {
-        label: 'Categories',
-        icon: 'pi pi-tags',
-        routerLink: ['/categories']
-      }
-    ];
-  }
 }

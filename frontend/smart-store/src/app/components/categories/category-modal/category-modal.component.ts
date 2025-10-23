@@ -18,16 +18,7 @@ function noWhitespaceValidator(): ValidatorFn {
   };
 }
 
-function trimValidator(): ValidatorFn {
-  return (control: AbstractControl): ValidationErrors | null => {
-    if (!control.value) return null;
-    const trimmed = control.value.trim();
-    if (control.value !== trimmed) {
-      control.setValue(trimmed);
-    }
-    return null;
-  };
-}
+
 
 @Component({
   selector: 'app-category-modal',
@@ -50,7 +41,7 @@ export class CategoryModalComponent implements OnInit, OnChanges {
   @Input() category?: ICategory;
   @Input() mode : 'create' | 'edit' | 'view' = 'create';
   @Input() visible: boolean = true;
-  @Output() close = new EventEmitter<void>();
+  @Output() closeModal = new EventEmitter<void>();
   @Output() save = new EventEmitter<Omit<ICategory, 'id' | 'createdAt'>>();
 
   headers: Record<'create' | 'edit' | 'view', string> = {
@@ -152,8 +143,8 @@ export class CategoryModalComponent implements OnInit, OnChanges {
     }
   }
 
-  onModalClose() {
-    this.close.emit();
+  onModalcloseModal() {
+    this.closeModal.emit();
   }
 
 }
